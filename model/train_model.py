@@ -1,5 +1,6 @@
 import kagglehub
 import tensorflow as tf
+from pathlib import Path
 from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras.layers import Dense, GlobalAveragePooling2D, Dropout
 from tensorflow.keras.models import Model
@@ -97,7 +98,8 @@ def train_model():
     )
     
     # Save model
-    model.save('ai_image_classifier_model.h5')
+    model_directory = Path(__file__).resolve().parent
+    model.save(model_directory / 'ai_image_classifier_model.h5')
     
     # Evaluate model
     val_loss, val_accuracy = model.evaluate(val_gen)
@@ -123,7 +125,7 @@ def train_model():
     plt.legend()
     
     plt.tight_layout()
-    plt.savefig('training_history.png')
+    plt.savefig(model_directory / 'training_history.png')
     plt.show()
     
     return model

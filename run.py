@@ -3,27 +3,33 @@
 AI Image Classifier - Setup and Run Script
 """
 
-import os
 import sys
 import subprocess
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 def install_requirements():
     """Install required packages"""
     print("Installing requirements...")
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"])
+    subprocess.check_call([
+        sys.executable, "-m", "pip", "install", "-r",
+        str(PROJECT_ROOT / "requirements.txt")
+    ])
 
 def train_model():
     """Train the model"""
     print("Training model...")
-    os.chdir("model")
-    subprocess.check_call([sys.executable, "train_model.py"])
-    os.chdir("..")
+    subprocess.check_call([
+        sys.executable, str(PROJECT_ROOT / "model" / "train_model.py")
+    ], cwd=PROJECT_ROOT)
 
 def run_app():
     """Run the Flask application"""
     print("Starting Flask application...")
-    os.chdir("backend")
-    subprocess.check_call([sys.executable, "app.py"])
+    subprocess.check_call([
+        sys.executable, str(PROJECT_ROOT / "backend" / "app.py")
+    ], cwd=PROJECT_ROOT)
 
 def main():
     """Main function"""

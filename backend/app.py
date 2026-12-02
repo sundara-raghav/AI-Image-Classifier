@@ -4,20 +4,21 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 import io
-import os
+from pathlib import Path
 
-app = Flask(__name__, template_folder='../frontend')
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+app = Flask(__name__, template_folder=str(PROJECT_ROOT / 'frontend'))
 CORS(app)
 
 # Load the trained model
-MODEL_PATH = '../model/ai_image_classifier_model.h5'
+MODEL_PATH = PROJECT_ROOT / 'model' / 'ai_image_classifier_model.h5'
 model = None
 
 def load_model():
     """Load the trained model"""
     global model
-    if os.path.exists(MODEL_PATH):
-        model = tf.keras.models.load_model(MODEL_PATH)
+    if MODEL_PATH.exists():
+        model = tf.keras.models.load_model(str(MODEL_PATH))
         print("Model loaded successfully!")
     else:
         print("Model not found. Please train the model first.")

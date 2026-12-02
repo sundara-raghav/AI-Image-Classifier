@@ -1,18 +1,22 @@
 import tensorflow as tf
 import numpy as np
 from PIL import Image
-import os
+from pathlib import Path
 
 class ImageClassifier:
-    def __init__(self, model_path='ai_image_classifier_model.h5'):
-        self.model_path = model_path
+    def __init__(self, model_path=None):
+        self.model_path = (
+            Path(model_path)
+            if model_path is not None
+            else Path(__file__).resolve().with_name('ai_image_classifier_model.h5')
+        )
         self.model = None
         self.load_model()
     
     def load_model(self):
         """Load the trained model"""
-        if os.path.exists(self.model_path):
-            self.model = tf.keras.models.load_model(self.model_path)
+        if self.model_path.exists():
+            self.model = tf.keras.models.load_model(str(self.model_path))
             print("Model loaded successfully!")
         else:
             print(f"Model not found at {self.model_path}")

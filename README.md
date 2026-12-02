@@ -13,7 +13,7 @@ A complete Python full-stack application that classifies uploaded images as "Rea
 ## 🏗️ Architecture
 
 ```
-ai_image_classifier/
+.
 ├── model/
 │   ├── train_model.py          # Model training script
 │   ├── inference.py            # Inference utility
@@ -44,9 +44,7 @@ pip install -r requirements.txt
 
 2. **Train the Model**
 ```bash
-cd model
-python train_model.py
-cd ..
+python model/train_model.py
 ```
 
 3. **Run the Application**
